@@ -1,0 +1,20 @@
+<section class="py-16 bg-gray-50">
+    <div class="container mx-auto px-4">
+        <h2 class="text-4xl font-bold text-center mb-12 text-black">Ganadores Anteriores</h2>
+        <div class="max-w-4xl mx-auto space-y-6">
+            <div *ngFor="let ganador of ganadores"
+                class="bg-white p-6 rounded-lg shadow-md flex items-center space-x-4">
+                <svg class="w-12 h-12 text-orange-500 flex-shrink-0" fill="none" stroke="currentColor"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z">
+                    </path>
+                </svg>
+                <div>
+                    <h3 class="font-bold text-lg text-black">{{ ganador.nombre }} - DNI: {{ ganador.documento }}</h3>
+                    <p class="text-gray-600">Ganador {{ ganador.sorteo }} - {{ ganador.fecha }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

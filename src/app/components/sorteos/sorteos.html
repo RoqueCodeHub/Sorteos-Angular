@@ -1,0 +1,23 @@
+<section class="py-16 bg-gray-50">
+    <div class="container mx-auto px-4">
+        <h2 class="text-4xl font-bold text-center mb-12 text-black">Sorteos Disponibles</h2>
+        <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <div *ngFor="let sorteo of sorteos" class="bg-white p-8 rounded-lg shadow-lg border-t-4 border-orange-500">
+                <svg class="w-12 h-12 text-orange-500 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7">
+                    </path>
+                </svg>
+                <h3 class="text-2xl font-bold mb-4 text-black">{{ sorteo.nombre }}</h3>
+                <p class="text-gray-600 mb-4">Premio principal: {{ sorteo.premio }}</p>
+                <ul class="text-gray-700 space-y-2 mb-6">
+                    <li *ngFor="let detalle of sorteo.detalles">• {{ detalle }}</li>
+                </ul>
+                <a routerLink="/registro"
+                    class="block bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-full text-center font-semibold transition">
+                    Participar Ahora
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

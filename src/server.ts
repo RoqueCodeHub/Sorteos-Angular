@@ -1,3 +1,5 @@
+export { AppComponent } from './app/app';
+export { config } from './app/app.config.server';
 import {
   AngularNodeAppEngine,
   createNodeRequestHandler,

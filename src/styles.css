@@ -1,3 +1,11 @@
-/* You can add global styles to this file, and also import other style files */
-
+/* src/styles.css */
 @import "tailwindcss";
+
+/* Si usas v4, añade esta línea para asegurar que escanee tus componentes */
+@source "./app";
+
+/* Estilos base opcionales */
+@theme {
+    --color-orange-500: #f97316;
+    --color-orange-600: #ea580c;
+}
