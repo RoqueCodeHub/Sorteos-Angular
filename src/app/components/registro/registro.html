@@ -1,8 +1,13 @@
-<section class="py-16 bg-white">
+<section class="py-16 bg-[#0B1220]">
     <div class="container mx-auto px-4 max-w-6xl">
-        <h2 class="text-4xl font-bold text-center mb-4 text-black">Registro de Participantes</h2>
-        <p class="text-center text-gray-600 mb-12">Realiza tu pago y completa el formulario para participar</p>
+        <h2 class="text-4xl font-bold text-center mb-4 text-white">
+            Registro de Participantes
+        </h2>
+        <p class="text-center text-gray-400 mb-12">
+            Completa tus datos, realiza el pago y participa en el sorteo
+        </p>
 
+        <!-- MENSAJE ÉXITO -->
         <div *ngIf="mensajeExito"
             class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-8 text-center">
             ¡Registro exitoso! Tu participación ha sido registrada.
@@ -10,136 +15,132 @@
 
         <div class="grid md:grid-cols-2 gap-12 items-start">
 
-            <div class="bg-white p-8 rounded-lg border border-gray-200 shadow-sm">
-                <h3 class="text-2xl font-bold mb-6 text-gray-800 border-b pb-2">1. Realiza tu pago</h3>
+            <!-- ===================== -->
+            <!-- COLUMNA IZQUIERDA -->
+            <!-- ===================== -->
+            <div class="bg-[#0F172A] p-8 rounded-xl border border-slate-800 shadow-lg">
+                <h3 class="text-2xl font-bold mb-6 text-white border-b border-slate-700 pb-2">
+                    Información de Pago
+                </h3>
 
-                <div class="space-y-8">
-                    <div class="grid grid-cols-2 gap-4">
-                        <div class="text-center">
-                            <p class="font-bold text-sm mb-2 text-purple-700">YAPE</p>
-                            <img [src]="PAGOS_CONFIG.yapeQr" alt="QR de pago Yape" class="w-full h-full object-contain">
-                        </div>
-                        <div class="text-center">
-                            <p class="font-bold text-sm mb-2 text-blue-600">PLIN / OTROS</p>
-                            <img [src]="PAGOS_CONFIG.otrosQr" alt="QR de pago Otros"
-                                class="w-full h-full object-contain">
-                        </div>
+                <!-- IMAGEN / BANNER -->
+                <img src="assets/img/sorteo-banner.png" alt="Sorteo" class="rounded-lg mb-6 w-full object-cover">
+
+                <!-- QR -->
+                <div class="grid grid-cols-2 gap-4 mb-6">
+                    <div class="text-center">
+                        <p class="text-orange-400 font-bold text-sm mb-2">YAPE</p>
+                        <img [src]="PAGOS_CONFIG.yapeQr" class="rounded-lg border border-slate-700">
                     </div>
 
-                    <div class="space-y-4 pt-4">
-                        <div class="p-4 bg-gray-50 rounded-lg">
-                            <p class="font-bold text-orange-600 text-sm">BCP</p>
-                            <p class="text-gray-800 font-mono">191-XXXXXXXX-X-XX</p>
-                            <p class="text-xs text-gray-500 font-semibold">CCI: 002-XXXXXXXXXXXXXXXXXXXX</p>
-                        </div>
-                        <div class="p-4 bg-gray-50 rounded-lg">
-                            <p class="font-bold text-blue-800 text-sm">INTERBANK</p>
-                            <p class="text-gray-800 font-mono">200-XXXXXXXXXX</p>
-                            <p class="text-xs text-gray-500 font-semibold">Titular: Nombre de la Empresa</p>
-                        </div>
+                    <div class="text-center">
+                        <p class="text-blue-400 font-bold text-sm mb-2">PLIN</p>
+                        <img [src]="PAGOS_CONFIG.otrosQr" class="rounded-lg border border-slate-700">
                     </div>
+                </div>
 
-                    <div class="bg-orange-50 p-4 rounded-lg border border-orange-200">
-                        <p class="text-sm text-orange-800 italic">
-                            * Una vez realizado el pago, toma una captura de pantalla o foto del comprobante para
-                            adjuntarlo en el formulario.
-                        </p>
-                    </div>
+                <div class="bg-orange-500/10 border border-orange-500/30 rounded-lg p-4">
+                    <p class="text-sm text-orange-300 italic">
+                        * Realiza el pago y adjunta tu comprobante para validar tu participación.
+                    </p>
                 </div>
             </div>
 
-            <div class="bg-gray-50 p-8 rounded-lg shadow-lg border border-gray-100">
-                <h3 class="text-2xl font-bold mb-6 text-gray-800">2. Envía tus datos</h3>
+            <!-- ===================== -->
+            <!-- COLUMNA DERECHA -->
+            <!-- ===================== -->
+            <div class="bg-white p-8 rounded-xl border border-slate-800 shadow-lg">
 
-                <div [formGroup]="registroForm" (ngSubmit)="onSubmit()">
+                <h3 class="text-2xl font-bold mb-6 text-black">
+                    Datos del Participante
+                </h3>
+
+                <form [formGroup]="registroForm" (ngSubmit)="onSubmit()">
+
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-gray-700 font-semibold mb-1 text-sm">Nombres *</label>
-                            <input type="text" formControlName="nombres"
-                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-orange-500" />
-                        </div>
 
-                        <div>
-                            <label class="block text-gray-700 font-semibold mb-1 text-sm">Apellidos *</label>
-                            <input type="text" formControlName="apellidos"
-                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-orange-500" />
-                        </div>
+                        <!-- NOMBRES -->
+                        <input formControlName="nombres" placeholder="Nombres *" class="input-dark" />
 
-                        <div>
-                            <label class="block text-gray-700 font-semibold mb-1 text-sm">Tipo Documento *</label>
-                            <select formControlName="tipoDocumento"
-                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-orange-500">
-                                <option value="DNI">DNI</option>
-                                <option value="Pasaporte">Pasaporte</option>
-                                <option value="Carnet de Extranjería">Carnet de Extranjería</option>
-                            </select>
-                        </div>
+                        <!-- APELLIDOS -->
+                        <input formControlName="apellidos" placeholder="Apellidos *" class="input-dark" />
 
-                        <div>
-                            <label class="block text-gray-700 font-semibold mb-1 text-sm">N° Documento *</label>
-                            <input type="text" formControlName="numeroDocumento"
-                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-orange-500" />
-                        </div>
+                        <!-- TIPO DOC -->
+                        <select formControlName="tipoDocumento" class="input-dark">
+                            <option value="DNI">DNI</option>
+                            <option value="Pasaporte">Pasaporte</option>
+                            <option value="Carnet de Extranjería">Carnet de Extranjería</option>
+                        </select>
 
-                        <div>
-                            <label class="block text-gray-700 font-semibold mb-1 text-sm">Correo *</label>
-                            <input type="email" formControlName="correo"
-                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-orange-500" />
-                        </div>
+                        <!-- DOC -->
+                        <input formControlName="numeroDocumento" placeholder="N° Documento *" class="input-dark" />
 
-                        <div>
-                            <label class="block text-gray-700 font-semibold mb-1 text-sm">Celular *</label>
-                            <input type="tel" formControlName="celular"
-                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-orange-500" />
-                        </div>
+                        <!-- CORREO -->
+                        <input formControlName="correo" type="email" placeholder="Correo *" class="input-dark" />
 
-                        <div>
-                            <label class="block text-gray-700 font-semibold mb-1 text-sm">Tickets</label>
-                            <input type="number" formControlName="numeroTickets" min="1"
-                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-orange-500" />
-                        </div>
+                        <!-- CELULAR -->
+                        <input formControlName="celular" placeholder="Celular *" class="input-dark" />
 
-                        <div>
-                            <label class="block text-gray-700 font-semibold mb-1 text-sm">Departamento</label>
-                            <select formControlName="departamento"
-                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-orange-500">
-                                <option value="">Selecciona...</option>
-                                <option *ngFor="let dept of departamentos" [value]="dept">{{ dept }}</option>
-                            </select>
-                        </div>
+                        <!-- UBICACIÓN -->
+                        <select formControlName="departamento" class="input-dark">
+                            <option value="">Departamento</option>
+                            <option *ngFor="let d of departamentos" [value]="d">{{ d }}</option>
+                        </select>
 
-                        <div class="sm:col-span-2">
-                            <label class="block text-gray-700 font-semibold mb-2 text-sm">Tipo de Sorteo *</label>
-                            <div class="flex gap-6">
-                                <label class="flex items-center">
-                                    <input type="radio" formControlName="tipoSorteo" value="sorteo1"
-                                        class="mr-2 text-orange-500" />
-                                    <span class="text-sm text-gray-700">Sorteo 1</span>
-                                </label>
-                                <label class="flex items-center">
-                                    <input type="radio" formControlName="tipoSorteo" value="sorteo2"
-                                        class="mr-2 text-orange-500" />
-                                    <span class="text-sm text-gray-700">Sorteo 2</span>
-                                </label>
-                            </div>
-                        </div>
+                        <select formControlName="provincia" class="input-dark">
+                            <option value="">Provincia</option>
+                            <option *ngFor="let p of provincias" [value]="p">{{ p }}</option>
+                        </select>
+
+                        <select formControlName="distrito" class="input-dark sm:col-span-2">
+                            <option value="">Distrito</option>
+                            <option *ngFor="let d of distritos" [value]="d">{{ d }}</option>
+                        </select>
+
+                        <!-- SORTEO -->
+                        <select formControlName="sorteoId" class="input-dark sm:col-span-2">
+                            <option value="">Selecciona Sorteo</option>
+                            <option *ngFor="let s of sorteos" [value]="s.id">
+                                {{ s.nombre }} - S/ {{ s.precio }}
+                            </option>
+                        </select>
+
+                        <!-- TICKETS -->
+                        <select formControlName="cantidadTickets" class="input-dark">
+                            <option [value]="1">1 Ticket</option>
+                            <option [value]="2">2 Tickets</option>
+                            <option [value]="3">3 Tickets</option>
+                            <option [value]="5">5 Tickets</option>
+                            <option [value]="10">10 Tickets</option>
+                        </select>
+
+                        <!-- COMPROBANTE -->
+                        <input formControlName="numeroComprobante" placeholder="N° de Operación *" class="input-dark" />
 
                         <div class="sm:col-span-2">
-                            <label class="block text-gray-700 font-semibold mb-2 text-sm">Comprobante de Pago *</label>
-                            <div
-                                class="border-2 border-dashed border-gray-300 rounded-lg p-4 text-center hover:border-orange-500 transition">
-                                <input type="file" (change)="onFileSelected($event)" accept="image/*,.pdf"
-                                    class="text-sm w-full cursor-pointer" />
-                                <p class="text-xs text-gray-400 mt-1">Formatos: JPG, PNG, PDF</p>
-                            </div>
+                            <label class="text-sm text-gray-400 block mb-2">
+                                Subir comprobante
+                            </label>
+                            <input type="file" (change)="onFileSelected($event)" accept="image/*,.pdf"
+                                class="w-full text-sm text-gray-300" />
                         </div>
                     </div>
 
-                    <button type="submit" (click)="onSubmit()" [disabled]="!registroForm.valid || !selectedFile"
-                        class="w-full bg-orange-500 hover:bg-orange-600 text-white py-3 rounded-lg font-bold text-md mt-6 transition transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed shadow-md">
-                        REGISTRARSE Y PARTICIPAR
+                    <!-- TOTAL -->
+                    <div class="bg-black/40 border border-orange-500/40 rounded-lg p-4 mt-6 text-center">
+                        <p class="text-gray-400 text-sm">TOTAL A PAGAR</p>
+                        <p class="text-3xl font-bold text-orange-500">
+                            S/ {{ total | number:'1.2-2' }}
+                        </p>
+                    </div>
+
+                    <!-- BOTÓN -->
+                    <button type="submit" [disabled]="!registroForm.valid || !selectedFile"
+                        class="w-full mt-6 bg-orange-500 hover:bg-orange-600 text-white py-3 rounded-xl font-bold transition disabled:opacity-40">
+                        REGISTRAR MI PARTICIPACIÓN
                     </button>
-                </div>
+
+                </form>
             </div>
         </div>
     </div>
